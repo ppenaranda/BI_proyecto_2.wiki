@@ -1,8 +1,6 @@
 ### **Diccionario General de Datos (Markdown)**  
 
-<html>
-<body>
-<!--StartFragment-->
+
 Variable | Tipo | Descripción | Bases de Datos | Notas
 -- | -- | -- | -- | --
 ANO | Entero | Año de registro (formato: 2023). | Todas | —
@@ -24,9 +22,6 @@ COBERTURA | Decimal | % de cobertura (dosis aplicadas / meta * 100). | Cobertura
 1 AÑO - POBLACIÓN | Entero | Niños de 1 año. | Departamental_2007, Municipal_2007_2010 | —
 % Triple Viral | Decimal | % cobertura vacuna Triple Viral. | Departamental_2007, Municipal_2007_2010 | —
 
-<!--EndFragment-->
-</body>
-</html>
 
 ### **Notas Clave**  
 1. **Estandarización geográfica:**  
