@@ -1,0 +1,33 @@
+### **Diccionario General de Datos (Markdown)**  
+
+| **Variable**                     | **Tipo de Dato** | **Descripción**                                                                 | **Bases de Datos**                                                                 | **Notas**                                                                 |
+|-----------------------------------|-------------------|---------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|---------------------------------------------------------------------------|
+| **ANO**                          | Entero           | Año de registro de los datos.                                                  | Todas                                                                             | Formato: 4 dígitos (ej: 2023).                                           |
+| **MES**                          | Texto/Entero     | Mes de registro (ej: "ENERO" o 1).                                             | `Cobertura_vacunación_valle_del_cauca_2022_2023`                                  | En otras bases, puede estar implícito en datos anuales.                   |
+| **CODIGO DEPARTAMENTO / CODEP**  | Texto            | Código único del departamento según estándar DANE (ej: "76" para Valle del Cauca). | `Cobertura_vacunación_valle_del_cauca_2022_2023`, `Cobertura_vacunación_departamental_2007` | Equivalente a "CODEP" en la base departamental.                           |
+| **DEPARTAMENTO**                 | Texto            | Nombre del departamento (ej: "VALLE DEL CAUCA").                               | Todas                                                                             | Estandarizar según nombres oficiales (DANE).                              |
+| **CODIGO MUNICIPIO**             | Texto            | Código único del municipio según estándar DANE (ej: "76020" para Alcalá).      | `Cobertura_vacunación_valle_del_cauca_2022_2023`, `Cobertura_vacunación_Municipal_2007-2010` | En la base municipal, aparece como "CODIGO".                              |
+| **MUNICIPIO**                    | Texto            | Nombre del municipio (ej: "ALCALÁ").                                           | `Cobertura_vacunación_valle_del_cauca_2022_2023`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+| **GRUPO POBLACIONAL**            | Texto            | Segmento de la población objetivo (ej: "RECIEN NACIDO", "DOS MESES").          | `Cobertura_vacunación_valle_del_cauca_2022_2023`                                  | No aparece en las otras bases.                                            |
+| **BIOLOGICO**                    | Texto            | Tipo de vacuna (ej: "BCG", "HEPATITIS B", "POLIO").                             | `Cobertura_vacunación_valle_del_cauca_2022_2023`                                  | En bases departamentales/municipales, se separa por columnas (ej: "% BCG").|
+| **META**                         | Entero           | Número de dosis planeadas para aplicar.                                         | `Cobertura_vacunación_valle_del_cauca_2022_2023`                                  |                                                                           |
+| **DOSIS APLICADAS**              | Entero           | Número de dosis administradas en el período.                                    | `Cobertura_vacunación_valle_del_cauca_2022_2023`, `Cobertura_vacunación_Municipal_2007-2010` | En bases departamentales, se expresa como totales (ej: "1.666").          |
+| **COBERTURA**                    | Decimal          | Porcentaje de cobertura (dosis aplicadas / meta * 100).                         | `Cobertura_vacunación_valle_del_cauca_2022_2023`                                  | En otras bases, se calcula implícitamente (ej: "% BCG").                  |
+| **POBLACIÓN MENOR DE 1 AÑO**     | Entero           | Número de niños menores de 1 año en la región.                                  | `Cobertura_vacunación_departamental_2007`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+| **% VOP 3ras**                   | Decimal          | Porcentaje de cobertura de la tercera dosis de la vacuna oral contra la polio.  | `Cobertura_vacunación_departamental_2007`                                         | Equivalente a "POLIO 1ra" en la base del Valle del Cauca.                 |
+| **% DPT 3ras**                   | Decimal          | Porcentaje de cobertura de la tercera dosis de la vacuna DPT (difteria, tétanos, tosferina). | `Cobertura_vacunación_departamental_2007`                                         |                                                                           |
+| **% BCG**                        | Decimal          | Porcentaje de cobertura de la vacuna BCG (tuberculosis).                        | `Cobertura_vacunación_departamental_2007`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+| **% Hepatitis B**                | Decimal          | Porcentaje de cobertura de la vacuna contra la hepatitis B.                     | `Cobertura_vacunación_departamental_2007`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+| **POBLACIÓN DE 1 AÑO**           | Entero           | Número de niños de 1 año en la región.                                          | `Cobertura_vacunación_departamental_2007`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+| **% Triple Viral**               | Decimal          | Porcentaje de cobertura de la vacuna triple viral (sarampión, paperas, rubeola). | `Cobertura_vacunación_departamental_2007`, `Cobertura_vacunación_Municipal_2007-2010` |                                                                           |
+
+---
+
+### **Notas Clave**  
+1. **Estandarización geográfica:**  
+   - Los códigos DANE (ej: "76" = Valle del Cauca) deben validarse para evitar errores en el ETL.  
+2. **Variables equivalentes:**  
+   - "BIOLOGICO" en la base del Valle del Cauca corresponde a columnas específicas en otras bases (ej: "% BCG").  
+3. **Limitaciones:**  
+   - No hay datos socioeconómicos directos.  
+   - La granularidad temporal varía (datos mensuales solo en Valle del Cauca).  
